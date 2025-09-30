@@ -1,12 +1,12 @@
 import discord
+import random
 from discord.ext import commands
 from config import token  # Botun tokenini config dosyasından içe aktarma
 
-intents = discord.Intents.default()
-intents.members = True  # Botun kullanıcılarla çalışmasına ve onları banlamasına izin verir
-intents.message_content = True
+intents = discord.Intents.all()
 
-bot = commands.Bot(command_prefix='!', intents=intents)
+
+bot = commands.Bot(command_prefix='/&', intents=intents)
 
 @bot.event
 async def on_ready():
@@ -15,6 +15,24 @@ async def on_ready():
 @bot.command()
 async def start(ctx):
     await ctx.send("Merhaba! Ben bir sohbet yöneticisi botuyum!")
+
+
+@bot.command()
+async def topla(ctx,*sayi):
+    a = 0
+    for x in sayi :
+        if x.isdigit():
+            a += int(x)
+    await ctx.send(f"sayıların toplamı = {a} ")
+
+@bot.command()
+async def secim(ctx,a1 , a2):
+    sonuc = random.choice([a1,a2])
+    await ctx.send(sonuc)
+
+@bot.command()
+async def naber(ctx):
+    print(f"iyi senden naber ?")
 
 @bot.command()
 @commands.has_permissions(ban_members=True)
