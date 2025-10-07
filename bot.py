@@ -46,6 +46,12 @@ async def ban(ctx, member: discord.Member = None):
     else:
         await ctx.send("Bu komut banlamak istediğiniz kullanıcıyı işaret etmelidir. Örneğin: `!ban @user`")
 
+@bot.event
+async def on_member_join(member):
+    # Karşılama mesajı gönderme
+    for channel in member.guild.text_channels:
+        await channel.send(f" Hoş geldiniz:" "{member.mention}!")
+                           
 @ban.error
 async def ban_error(ctx, error):
     if isinstance(error, commands.MissingPermissions):
